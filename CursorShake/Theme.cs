@@ -6,7 +6,8 @@ namespace CursorShake;
 
 /// <summary>
 /// Phosphor CRT palette from A1152 Performance (frontend/src/styles.css, app/accent.ts).
-/// Brushes are shared singletons mutated by <see cref="Apply"/>, so open windows repaint when the accent changes.
+/// <see cref="Apply"/> publishes fresh brushes under the Phosphor.xaml keys, so open windows repaint.
+/// Brushes are replaced, never mutated: WPF freezes resource brushes on lookup.
 /// </summary>
 public static class Theme
 {
@@ -24,18 +25,18 @@ public static class Theme
     private static readonly Color ScreenBase = Color.FromRgb(0x07, 0x06, 0x04);
 
     public static readonly SolidColorBrush Alert = new(Color.FromRgb(0xFF, 0x6A, 0x3D));
-    public static readonly SolidColorBrush Screen = new();
-    public static readonly SolidColorBrush ScreenRaise = new();
-    public static readonly SolidColorBrush ScreenGlass = new();
-    public static readonly SolidColorBrush Accent = new();
-    public static readonly SolidColorBrush AccentHi = new();
-    public static readonly SolidColorBrush AccentDim = new();
-    public static readonly SolidColorBrush AccentLow = new();
-    public static readonly SolidColorBrush AccentFaint = new();
-    public static readonly SolidColorBrush AccentWash = new();
+    public static SolidColorBrush Screen { get; private set; } = new();
+    public static SolidColorBrush ScreenRaise { get; private set; } = new();
+    public static SolidColorBrush ScreenGlass { get; private set; } = new();
+    public static SolidColorBrush Accent { get; private set; } = new();
+    public static SolidColorBrush AccentHi { get; private set; } = new();
+    public static SolidColorBrush AccentDim { get; private set; } = new();
+    public static SolidColorBrush AccentLow { get; private set; } = new();
+    public static SolidColorBrush AccentFaint { get; private set; } = new();
+    public static SolidColorBrush AccentWash { get; private set; } = new();
 
     /// <summary>Phosphor glow for headings; color follows the accent.</summary>
-    public static readonly DropShadowEffect Glow = new() { BlurRadius = 7, ShadowDepth = 0, Opacity = 0.55 };
+    public static DropShadowEffect Glow { get; private set; } = new() { BlurRadius = 7, ShadowDepth = 0, Opacity = 0.55 };
 
     static Theme() => Apply(DefaultAccent);
 
@@ -49,16 +50,30 @@ public static class Theme
         var screen = Mix(accent, 0.06, ScreenBase);
         var screenRaise = Mix(accent, 0.09, ScreenBase);
 
-        Screen.Color = screen;
-        ScreenRaise.Color = screenRaise;
-        ScreenGlass.Color = Color.FromArgb(0x99, screen.R, screen.G, screen.B);
-        Accent.Color = accent;
-        AccentHi.Color = Mix(accent, 0.55, Colors.White);
-        AccentDim.Color = Mix(accent, 0.72, Colors.Black);
-        AccentLow.Color = Mix(accent, 0.40, screen);
-        AccentFaint.Color = Color.FromArgb(0x14, accent.R, accent.G, accent.B);
-        AccentWash.Color = Color.FromArgb(0x2E, accent.R, accent.G, accent.B);
-        Glow.Color = accent;
+        Screen = Publish("ScreenBrush", screen);
+        ScreenRaise = Publish("ScreenRaiseBrush", screenRaise);
+        ScreenGlass = Publish("ScreenGlassBrush", Color.FromArgb(0x99, screen.R, screen.G, screen.B));
+        Accent = Publish("AccentBrush", accent);
+        AccentHi = Publish("AccentHiBrush", Mix(accent, 0.55, Colors.White));
+        AccentDim = Publish("AccentDimBrush", Mix(accent, 0.72, Colors.Black));
+        AccentLow = Publish("AccentLowBrush", Mix(accent, 0.40, screen));
+        AccentFaint = Publish("AccentFaintBrush", Color.FromArgb(0x14, accent.R, accent.G, accent.B));
+        AccentWash = Publish("AccentWashBrush", Color.FromArgb(0x2E, accent.R, accent.G, accent.B));
+        Glow = new DropShadowEffect { BlurRadius = 7, ShadowDepth = 0, Opacity = 0.55, Color = accent };
+        PublishResource("PhosphorGlow", Glow);
+    }
+
+    private static SolidColorBrush Publish(string key, Color color)
+    {
+        var brush = new SolidColorBrush(color);
+        PublishResource(key, brush);
+        return brush;
+    }
+
+    private static void PublishResource(string key, object resource)
+    {
+        if (System.Windows.Application.Current is { } app)
+            app.Resources[key] = resource;
     }
 
     private static Color Mix(Color a, double weightA, Color b) => Color.FromRgb(

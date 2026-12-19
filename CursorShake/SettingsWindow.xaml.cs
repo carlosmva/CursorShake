@@ -36,6 +36,7 @@ public partial class SettingsWindow
 
     private void Save_OnClick(object sender, RoutedEventArgs e)
     {
+        var accent = SelectedAccent();
         AnimationSettingsStore.Current = new AnimationSettings
         {
             PeakScale = Math.Round(Math.Clamp(SliderPeak.Value, 1.05, 4.0), 2, MidpointRounding.AwayFromZero),
@@ -45,17 +46,17 @@ public partial class SettingsWindow
             EndPadMs = (int)Math.Clamp(SliderEndPad.Value, 0, 500),
             ScreenshotBorder = ChkScreenshotBorder.IsChecked == true,
             ScreenshotShadow = ChkScreenshotShadow.IsChecked == true,
-            Accent = SelectedAccent()
+            Accent = accent
         };
-        Theme.Apply(AnimationSettingsStore.Current.Accent);
+        Theme.Apply(accent);
         AnimationSettingsStore.Save();
         StatusLine.Text = "[SAVED]";
         StatusLine.Visibility = Visibility.Visible;
     }
 
+    // Live preview; Save persists it and closing reverts to the saved accent.
     private void Accent_OnChecked(object sender, RoutedEventArgs e)
     {
-        // Live preview; Save persists it and closing reverts to the saved accent.
         if (e.OriginalSource is RadioButton { Tag: string key })
             Theme.Apply(key);
     }

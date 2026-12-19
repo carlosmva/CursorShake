@@ -42,7 +42,7 @@
                      FontSize="11"
                      Foreground="{StaticResource AccentDimBrush}"
                      Text="CURSOR SHAKE" />
-          <Button HorizontalAlignment="Right" Content="X" Click="Close_OnClick" />
+          <Button HorizontalAlignment="Right" VerticalAlignment="Center" Content="X" Click="Close_OnClick" />
         </Grid>
       </Border>
 

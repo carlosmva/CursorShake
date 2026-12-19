@@ -40,9 +40,9 @@
                   Background="{TemplateBinding Background}"
                   Padding="{TemplateBinding Padding}">
             <StackPanel Orientation="Horizontal">
-              <TextBlock Text="[" Foreground="{TemplateBinding Foreground}" />
+              <TextBlock Text="[" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
               <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
-              <TextBlock Text="]" Foreground="{TemplateBinding Foreground}" />
+              <TextBlock Text="]" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
             </StackPanel>
           </Border>
           <ControlTemplate.Triggers>
