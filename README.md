@@ -2,9 +2,13 @@
 
 Windows tray utility that detects a **vigorous horizontal mouse shake** and briefly shows an enlarged copy of the current cursor as visual feedback. It also includes an optional **annotation bar** (per monitor) with a fullscreen drawing overlay and **screenshot-to-clipboard** (PRT) with optional border and drop shadow.
 
-![Cursor Shake demo](images/CursorShake.gif)
+![Cursor Shake demo](images/cursor-shake-demo.gif)
 
 ![Tuning — animation settings](images/cursor-shake-tuning.png)
+
+![Annotation dock](images/cursor-shake-dock.png)
+
+![Annotation overlay](images/cursor-shake-annotation.png)
 
 ## Requirements
 
@@ -36,7 +40,7 @@ Prefer running the built **`.exe`** so the process host matches the app (the mou
 
 - **Settings** — animation tuning (peak scale, grow / hold / shrink / end gap in milliseconds) and **screenshot** options (optional border and drop shadow on clipboard captures, with a white mat behind the shadow). Values are saved under `%LocalAppData%\CursorShake\settings.json`.
 - **Screenshot** — copy the monitor under the cursor, pick a **region** (magnified selector), or repeat the **previous region** (after you have captured one once). Does not require opening the annotation overlay.
-- **Annotation bar** — show or hide the thin per-monitor dock at the bottom of each display.
+- **Annotation bar** — show or hide the thin per-monitor dock at the top of each display.
 - **Exit** — quit the app.
 
 ## Triggering the shake effect
@@ -45,7 +49,7 @@ Move the mouse **quickly left and right** several times with enough horizontal t
 
 ## Annotation bar and overlay
 
-When **Annotation bar** is enabled, hover the strip at the bottom of a monitor to expand tools: **LINE**, **ARROW**, **RECT**, **TEXT**, **PRT**, color swatches, **UNDO** / **REDO**, and **Escape** to close the fullscreen canvas.
+When **Annotation bar** is enabled, hover the strip at the top of a monitor to expand tools: **LINE**, **ARROW**, **RECT**, **TEXT**, **PRT**, color swatches, **UNDO** / **REDO**, and **Escape** to close the fullscreen canvas.
 
 - Choosing a drawing tool opens a **fullscreen overlay** on that monitor for markup. **PRT** can copy the whole monitor, a dragged region, or the last used region; on success the overlay can close (depending on flow).
 - **PRT** is also on the tray **Screenshot** menu and on the dock without opening the drawing overlay.

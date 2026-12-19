@@ -2,24 +2,27 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:CursorShake">
 
-  <!-- Live palette from Theme.cs; brushes update in place when the accent changes. -->
-  <x:Static x:Key="ScreenBrush" Member="local:Theme.Screen" />
-  <x:Static x:Key="ScreenRaiseBrush" Member="local:Theme.ScreenRaise" />
-  <x:Static x:Key="ScreenGlassBrush" Member="local:Theme.ScreenGlass" />
-  <x:Static x:Key="AccentBrush" Member="local:Theme.Accent" />
-  <x:Static x:Key="AccentHiBrush" Member="local:Theme.AccentHi" />
-  <x:Static x:Key="AccentDimBrush" Member="local:Theme.AccentDim" />
-  <x:Static x:Key="AccentLowBrush" Member="local:Theme.AccentLow" />
-  <x:Static x:Key="AccentFaintBrush" Member="local:Theme.AccentFaint" />
-  <x:Static x:Key="AccentWashBrush" Member="local:Theme.AccentWash" />
-  <x:Static x:Key="AlertBrush" Member="local:Theme.Alert" />
+  <!-- Startup defaults (amber). Theme.Apply publishes replacement brushes under these keys; resource brushes
+       are frozen on lookup, so they are replaced rather than mutated. -->
+  <SolidColorBrush x:Key="ScreenBrush" Color="#FF161004" />
+  <SolidColorBrush x:Key="ScreenRaiseBrush" Color="#FF1D1504" />
+  <SolidColorBrush x:Key="ScreenGlassBrush" Color="#99161004" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#FFFFB000" />
+  <SolidColorBrush x:Key="AccentHiBrush" Color="#FFFFD473" />
+  <SolidColorBrush x:Key="AccentDimBrush" Color="#FFB87F00" />
+  <SolidColorBrush x:Key="AccentLowBrush" Color="#FF735002" />
+  <SolidColorBrush x:Key="AccentFaintBrush" Color="#14FFB000" />
+  <SolidColorBrush x:Key="AccentWashBrush" Color="#2EFFB000" />
+  <SolidColorBrush x:Key="AlertBrush" Color="#FFFF6A3D" />
+  <DropShadowEffect x:Key="PhosphorGlow" BlurRadius="7" ShadowDepth="0" Opacity="0.55" Color="#FFFFB000" />
 
   <FontFamily x:Key="PhosphorFont">FiraCode Nerd Font Mono, FiraCode Nerd Font, Cascadia Mono, Consolas</FontFamily>
 
+  <!-- Theme brushes freeze once a style uses them, so the accent is fixed at startup (Theme.Apply in App.OnStartup). -->
   <!-- Keyed, not implicit: implicit styles do not apply to Window subclasses. Windows opt in with Style="{StaticResource PhosphorWindow}". -->
   <Style x:Key="PhosphorWindow" TargetType="Window">
-    <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ScreenBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PhosphorFont}" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
@@ -27,7 +30,7 @@
 
   <!-- Buttons render as [LABEL]; hover and press invert to accent background. -->
   <Style TargetType="Button">
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="4,2" />
@@ -51,19 +54,19 @@
                 <Condition Property="IsEnabled" Value="True" />
                 <Condition Property="IsMouseOver" Value="True" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBrush}" />
-              <Setter Property="Foreground" Value="{StaticResource ScreenBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource ScreenBrush}" />
             </MultiTrigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
                 <Condition Property="IsEnabled" Value="True" />
                 <Condition Property="IsPressed" Value="True" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentHiBrush}" />
-              <Setter Property="Foreground" Value="{StaticResource ScreenBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentHiBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource ScreenBrush}" />
             </MultiTrigger>
             <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Foreground" Value="{StaticResource AccentLowBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource AccentLowBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -79,7 +82,7 @@
 
   <!-- Checkboxes render as [ ] / [x]. -->
   <Style TargetType="CheckBox">
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Template">
@@ -94,10 +97,10 @@
               <Setter TargetName="Mark" Property="Text" Value="[x]" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Mark" Property="Foreground" Value="{StaticResource AccentHiBrush}" />
+              <Setter TargetName="Mark" Property="Foreground" Value="{DynamicResource AccentHiBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Foreground" Value="{StaticResource AccentLowBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource AccentLowBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -107,7 +110,7 @@
 
   <!-- Radio buttons render as ( ) / (*). -->
   <Style TargetType="RadioButton">
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Template">
@@ -122,10 +125,10 @@
               <Setter TargetName="Mark" Property="Text" Value="(*)" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Mark" Property="Foreground" Value="{StaticResource AccentHiBrush}" />
+              <Setter TargetName="Mark" Property="Foreground" Value="{DynamicResource AccentHiBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Foreground" Value="{StaticResource AccentLowBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource AccentLowBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -135,7 +138,7 @@
 
   <!-- Thin dim track with a solid accent thumb. -->
   <Style TargetType="Slider">
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Template">
       <Setter.Value>
@@ -143,7 +146,7 @@
           <Grid Height="18" VerticalAlignment="Center">
             <Border Height="1"
                     VerticalAlignment="Center"
-                    Background="{StaticResource AccentDimBrush}" />
+                    Background="{DynamicResource AccentDimBrush}" />
             <Track x:Name="PART_Track">
               <Track.DecreaseRepeatButton>
                 <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Opacity="0" Focusable="False" IsTabStop="False" />
@@ -155,7 +158,7 @@
                 <Thumb Width="8" Height="16" Cursor="Hand">
                   <Thumb.Template>
                     <ControlTemplate TargetType="Thumb">
-                      <Border Background="{StaticResource AccentBrush}" />
+                      <Border Background="{DynamicResource AccentBrush}" />
                     </ControlTemplate>
                   </Thumb.Template>
                 </Thumb>
@@ -170,19 +173,19 @@
   <!-- Section headings: == LABEL == -->
   <Style x:Key="SectionLabel" TargetType="TextBlock">
     <Setter Property="FontSize" Value="11" />
-    <Setter Property="Foreground" Value="{StaticResource AccentDimBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentDimBrush}" />
     <Setter Property="Margin" Value="0,0,0,6" />
   </Style>
 
   <Style x:Key="Heading" TargetType="TextBlock">
     <Setter Property="FontSize" Value="22" />
-    <Setter Property="Effect" Value="{x:Static local:Theme.Glow}" />
+    <Setter Property="Effect" Value="{DynamicResource PhosphorGlow}" />
   </Style>
 
   <Style TargetType="ToolTip">
-    <Setter Property="Background" Value="{StaticResource ScreenRaiseBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource AccentDimBrush}" />
+    <Setter Property="Background" Value="{DynamicResource ScreenRaiseBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentDimBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="8,4" />
     <Setter Property="Template">
