@@ -7,189 +7,146 @@
         ResizeMode="NoResize"
         ShowInTaskbar="True"
         SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
         Width="420"
-        Background="#000000"
-        Foreground="#E8E8E8"
-        TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="ClearType">
-  <!--
-    Nothing-inspired: OLED black, flat border, no shadow.
-    Google Fonts: Space Grotesk (body, headings), Space Mono (labels, buttons).
-    Add TTFs under Assets/Fonts and pack if system lacks these names.
-  -->
-  <Window.Resources>
-    <Style x:Key="NLabel" TargetType="TextBlock">
-      <Setter Property="FontFamily" Value="Space Mono, Consolas" />
-      <Setter Property="FontSize" Value="11" />
-      <Setter Property="Foreground" Value="#999999" />
-      <Setter Property="Margin" Value="0,0,0,6" />
-    </Style>
-    <Style x:Key="NothingCheckBox" TargetType="CheckBox">
-      <Setter Property="Foreground" Value="#FFFFFF" />
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="CheckBox">
-            <StackPanel Orientation="Horizontal">
-              <Border x:Name="Box"
-                      Width="14"
-                      Height="14"
-                      Margin="0,1,10,0"
-                      VerticalAlignment="Center"
-                      Background="#111111"
-                      BorderBrush="#666666"
-                      BorderThickness="1">
-                <Path x:Name="CheckMark"
-                      Data="M 2,6 L 5,9 L 10,2"
-                      Stroke="#FFFFFF"
-                      StrokeThickness="1.6"
-                      StrokeStartLineCap="Round"
-                      StrokeEndLineCap="Round"
-                      StrokeLineJoin="Round"
-                      Visibility="Collapsed" />
-              </Border>
-              <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
-            </StackPanel>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
-  </Window.Resources>
-  <Border Background="#000000" BorderBrush="#333333" BorderThickness="1" Padding="0">
+  <!-- Colors, font and control templates come from Themes/Phosphor.xaml (A1152 phosphor theme). -->
+  <Window.Triggers>
+    <EventTrigger RoutedEvent="Window.Loaded">
+      <BeginStoryboard>
+        <Storyboard RepeatBehavior="Forever">
+          <DoubleAnimation Storyboard.TargetName="Caret"
+                           Storyboard.TargetProperty="Opacity"
+                           From="1" To="0" Duration="0:0:0.5" AutoReverse="True" />
+        </Storyboard>
+      </BeginStoryboard>
+    </EventTrigger>
+  </Window.Triggers>
+
+  <Border BorderBrush="{StaticResource AccentDimBrush}" BorderThickness="1">
     <Grid>
       <Grid.RowDefinitions>
-        <RowDefinition Height="44" />
-        <RowDefinition Height="Auto" />
+        <RowDefinition Height="36" />
+        <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
+
       <Border Grid.Row="0"
-              Background="#111111"
-              BorderBrush="#333333"
+              Background="{StaticResource ScreenRaiseBrush}"
+              BorderBrush="{StaticResource AccentDimBrush}"
               BorderThickness="0,0,0,1"
               MouseLeftButtonDown="TitleBar_OnMouseLeftButtonDown">
-        <Grid Margin="20,0,8,0">
+        <Grid Margin="16,0,6,0">
           <TextBlock VerticalAlignment="Center"
-                     FontFamily="Space Grotesk, Segoe UI"
                      FontSize="11"
-                     Foreground="#999999"
+                     Foreground="{StaticResource AccentDimBrush}"
                      Text="CURSOR SHAKE" />
-          <Button HorizontalAlignment="Right"
-                  Width="32"
-                  Height="32"
-                  Background="Transparent"
-                  BorderBrush="#333333"
-                  BorderThickness="1"
-                  Click="Close_OnClick"
-                  Content="X"
-                  Cursor="Hand"
-                  FontFamily="Space Mono, Consolas"
-                  FontSize="11"
-                  Foreground="#666666" />
+          <Button HorizontalAlignment="Right" Content="X" Click="Close_OnClick" />
         </Grid>
       </Border>
-      <StackPanel x:Name="FormPanel" Grid.Row="1" Margin="32,28,32,0">
-        <TextBlock FontFamily="Space Grotesk, Segoe UI"
-                   FontSize="24"
-                   Foreground="#FFFFFF"
-                   Text="Tuning" />
-        <TextBlock Margin="0,4,0,20"
-                   FontFamily="Space Mono, Consolas"
-                   FontSize="11"
-                   Foreground="#666666"
-                   Text="SAVED TO APP DATA ON SAVE" />
-        <TextBlock x:Name="StatusLine"
-                   Margin="0,0,0,16"
-                   FontFamily="Space Mono, Consolas"
-                   FontSize="11"
-                   Foreground="#4A9E5C"
-                   TextWrapping="Wrap"
-                   Visibility="Collapsed" />
-        <TextBlock Text="PEAK SCALE" Style="{StaticResource NLabel}" />
-        <Grid Margin="0,0,0,16">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="64" />
-          </Grid.ColumnDefinitions>
-          <Slider x:Name="SliderPeak" Grid.Column="0"
-                  Minimum="1.1" Maximum="3.5" TickFrequency="0.01"
-                  IsSnapToTickEnabled="False" />
-          <TextBlock x:Name="ValuePeak" Grid.Column="1"
-                     HorizontalAlignment="Right" VerticalAlignment="Center"
-                     FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#E8E8E8" Text="0.00" />
-        </Grid>
-        <TextBlock Text="GROW (MS)" Style="{StaticResource NLabel}" />
-        <Grid Margin="0,0,0,16">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="64" />
-          </Grid.ColumnDefinitions>
-          <Slider x:Name="SliderGrow" Grid.Column="0" Minimum="20" Maximum="500" IsSnapToTickEnabled="True" />
-          <TextBlock x:Name="ValueGrow" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
-                     FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#E8E8E8" Text="0" />
-        </Grid>
-        <TextBlock Text="HOLD (MS)" Style="{StaticResource NLabel}" />
-        <Grid Margin="0,0,0,16">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="64" />
-          </Grid.ColumnDefinitions>
-          <Slider x:Name="SliderHold" Grid.Column="0" Minimum="0" Maximum="500" IsSnapToTickEnabled="True" />
-          <TextBlock x:Name="ValueHold" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
-                     FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#E8E8E8" Text="0" />
-        </Grid>
-        <TextBlock Text="SHRINK (MS)" Style="{StaticResource NLabel}" />
-        <Grid Margin="0,0,0,16">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="64" />
-          </Grid.ColumnDefinitions>
-          <Slider x:Name="SliderShrink" Grid.Column="0" Minimum="20" Maximum="500" IsSnapToTickEnabled="True" />
-          <TextBlock x:Name="ValueShrink" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
-                     FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#E8E8E8" Text="0" />
-        </Grid>
-        <TextBlock Text="END GAP (MS)" Style="{StaticResource NLabel}" />
-        <Grid Margin="0,0,0,8">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="64" />
-          </Grid.ColumnDefinitions>
-          <Slider x:Name="SliderEndPad" Grid.Column="0" Minimum="0" Maximum="200" IsSnapToTickEnabled="True" />
-          <TextBlock x:Name="ValueEndPad" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
-                     FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#E8E8E8" Text="0" />
-        </Grid>
-        <TextBlock Margin="0,20,0,0"
-                   Text="SCREENSHOT (CLIPBOARD)"
-                   Style="{StaticResource NLabel}" />
-        <CheckBox x:Name="ChkScreenshotBorder"
-                  Margin="0,0,0,10"
-                  Style="{StaticResource NothingCheckBox}"
-                  Content="Border around capture"
-                  FontFamily="Space Mono, Consolas"
-                  FontSize="11" />
-        <CheckBox x:Name="ChkScreenshotShadow"
-                  Margin="0,0,0,8"
-                  Style="{StaticResource NothingCheckBox}"
-                  Content="Drop shadow (white mat)"
-                  FontFamily="Space Mono, Consolas"
-                  FontSize="11" />
-      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="FormPanel" Margin="24,20,24,8">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Heading}" Text="&gt; TUNING" />
+            <TextBlock x:Name="Caret" Style="{StaticResource Heading}" Text="_" />
+          </StackPanel>
+          <TextBlock Margin="0,4,0,16"
+                     FontSize="11"
+                     Foreground="{StaticResource AccentDimBrush}"
+                     Text="SAVED TO APP DATA ON SAVE" />
+          <TextBlock x:Name="StatusLine"
+                     Margin="0,0,0,12"
+                     FontSize="11"
+                     TextWrapping="Wrap"
+                     Visibility="Collapsed" />
+
+          <TextBlock Text="== ACCENT ==" Style="{StaticResource SectionLabel}" />
+          <WrapPanel x:Name="AccentPanel" Margin="0,0,0,16">
+            <RadioButton GroupName="Accent" Tag="amber" Content="AMBER" Margin="0,0,16,6" />
+            <RadioButton GroupName="Accent" Tag="green" Content="GREEN" Margin="0,0,16,6" />
+            <RadioButton GroupName="Accent" Tag="cyan" Content="CYAN" Margin="0,0,16,6" />
+            <RadioButton GroupName="Accent" Tag="magenta" Content="MAGENTA" Margin="0,0,16,6" />
+            <RadioButton GroupName="Accent" Tag="white" Content="WHITE" Margin="0,0,16,6" />
+          </WrapPanel>
+
+          <TextBlock Text="== PEAK SCALE ==" Style="{StaticResource SectionLabel}" />
+          <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="64" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SliderPeak"
+                    Minimum="1.1" Maximum="3.5" TickFrequency="0.01"
+                    IsSnapToTickEnabled="False" />
+            <TextBlock x:Name="ValuePeak" Grid.Column="1"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Foreground="{StaticResource AccentHiBrush}" Text="0.00" />
+          </Grid>
+
+          <TextBlock Text="== GROW (MS) ==" Style="{StaticResource SectionLabel}" />
+          <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="64" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SliderGrow" Minimum="20" Maximum="500" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ValueGrow" Grid.Column="1"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Foreground="{StaticResource AccentHiBrush}" Text="0" />
+          </Grid>
+
+          <TextBlock Text="== HOLD (MS) ==" Style="{StaticResource SectionLabel}" />
+          <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="64" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SliderHold" Minimum="0" Maximum="500" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ValueHold" Grid.Column="1"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Foreground="{StaticResource AccentHiBrush}" Text="0" />
+          </Grid>
+
+          <TextBlock Text="== SHRINK (MS) ==" Style="{StaticResource SectionLabel}" />
+          <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="64" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SliderShrink" Minimum="20" Maximum="500" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ValueShrink" Grid.Column="1"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Foreground="{StaticResource AccentHiBrush}" Text="0" />
+          </Grid>
+
+          <TextBlock Text="== END GAP (MS) ==" Style="{StaticResource SectionLabel}" />
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="64" />
+            </Grid.ColumnDefinitions>
+            <Slider x:Name="SliderEndPad" Minimum="0" Maximum="200" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ValueEndPad" Grid.Column="1"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Foreground="{StaticResource AccentHiBrush}" Text="0" />
+          </Grid>
+
+          <Rectangle Height="1" Margin="0,12,0,16" Stretch="Fill"
+                     Stroke="{StaticResource AccentDimBrush}" StrokeThickness="1" StrokeDashArray="3 2" />
+
+          <TextBlock Text="== SCREENSHOT (CLIPBOARD) ==" Style="{StaticResource SectionLabel}" />
+          <CheckBox x:Name="ChkScreenshotBorder" Margin="0,0,0,8" Content="Border around capture" />
+          <CheckBox x:Name="ChkScreenshotShadow" Margin="0,0,0,8" Content="Drop shadow (white mat)" />
+        </StackPanel>
+      </ScrollViewer>
+
       <StackPanel Grid.Row="2"
-                  Margin="32,8,32,24"
+                  Margin="24,8,24,20"
                   HorizontalAlignment="Right"
-                  FlowDirection="RightToLeft"
                   Orientation="Horizontal">
-        <Button x:Name="SaveButton" MinWidth="120" MinHeight="44" Margin="0,0,0,0" Padding="24,0"
-                Background="#FFFFFF" BorderThickness="0" Click="Save_OnClick" Content="SAVE" Cursor="Hand"
-                FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#000000" />
-        <Button MinWidth="120" MinHeight="44" Margin="0,0,12,0" Padding="24,0" Background="Transparent"
-                BorderBrush="#333333" BorderThickness="1" Click="Close_OnClick" Content="CLOSE" Cursor="Hand"
-                FontFamily="Space Mono, Consolas" FontSize="12" Foreground="#999999" />
+        <Button MinWidth="100" Margin="0,0,12,0" Content="CLOSE" Click="Close_OnClick" />
+        <Button x:Name="SaveButton" MinWidth="100" Content="SAVE" IsDefault="True" Click="Save_OnClick" />
       </StackPanel>
     </Grid>
   </Border>

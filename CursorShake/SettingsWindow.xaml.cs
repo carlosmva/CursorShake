@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using RadioButton = System.Windows.Controls.RadioButton;
 using System.Windows.Media.Imaging;
 
 namespace CursorShake;
@@ -11,6 +12,8 @@ public partial class SettingsWindow
     public SettingsWindow()
     {
         InitializeComponent();
+        // Primary work area in DIPs; the window is centered on the primary screen, so this caps the scrolling body.
+        MaxHeight = SystemParameters.WorkArea.Height;
         Title = "Cursor Shake · Tuning";
         var iconPath = Path.Combine(AppContext.BaseDirectory, "cursor.ico");
         if (File.Exists(iconPath)) Icon = new BitmapImage(new Uri(iconPath, UriKind.Absolute));
@@ -41,12 +44,18 @@ public partial class SettingsWindow
             ScaleDownMs = (int)Math.Clamp(SliderShrink.Value, 20, 800),
             EndPadMs = (int)Math.Clamp(SliderEndPad.Value, 0, 500),
             ScreenshotBorder = ChkScreenshotBorder.IsChecked == true,
-            ScreenshotShadow = ChkScreenshotShadow.IsChecked == true
+            ScreenshotShadow = ChkScreenshotShadow.IsChecked == true,
+            Accent = SelectedAccent()
         };
+        Theme.Apply(AnimationSettingsStore.Current.Accent);
         AnimationSettingsStore.Save();
         StatusLine.Text = "[SAVED]";
         StatusLine.Visibility = Visibility.Visible;
     }
+
+    private string SelectedAccent() =>
+        AccentPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string
+        ?? Theme.DefaultAccent;
 
     private void ApplyFromStore()
     {
@@ -63,6 +72,8 @@ public partial class SettingsWindow
         ValueEndPad.Text = s.EndPadMs.ToString();
         ChkScreenshotBorder.IsChecked = s.ScreenshotBorder;
         ChkScreenshotShadow.IsChecked = s.ScreenshotShadow;
+        foreach (var radio in AccentPanel.Children.OfType<RadioButton>())
+            radio.IsChecked = (string)radio.Tag == s.Accent;
         StatusLine.Visibility = Visibility.Collapsed;
     }
 }

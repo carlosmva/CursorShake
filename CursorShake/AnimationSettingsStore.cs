@@ -12,6 +12,9 @@ public sealed class AnimationSettings
     public int ScaleDownMs { get; set; } = 225;
     public int EndPadMs { get; set; } = 93;
 
+    /// <summary>Accent key for the phosphor theme (see Theme.cs).</summary>
+    public string Accent { get; set; } = Theme.DefaultAccent;
+
     /// <summary>When true, clipboard screenshots get a thin neutral border.</summary>
     public bool ScreenshotBorder { get; set; }
 

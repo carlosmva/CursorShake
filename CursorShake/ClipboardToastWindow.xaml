@@ -12,17 +12,14 @@
         Width="360"
         Height="48"
         TextOptions.TextFormattingMode="Display">
-  <Border Background="#111111"
-          BorderBrush="#333333"
+  <Border Background="{StaticResource ScreenRaiseBrush}"
+          BorderBrush="{StaticResource AccentDimBrush}"
           BorderThickness="1"
-          Padding="16,0"
-          CornerRadius="4">
+          Padding="16,0">
     <TextBlock x:Name="ToastText"
                VerticalAlignment="Center"
                HorizontalAlignment="Center"
-               FontFamily="Space Mono, Consolas"
                FontSize="11"
-               Foreground="#999999"
                Text="SCREENSHOT IN CLIPBOARD" />
   </Border>
 </Window>

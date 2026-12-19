@@ -15,7 +15,7 @@
         <Image x:Name="CursorImage"
                Width="64"
                Height="64"
-               Stretch="None"
+               Stretch="Fill"
                HorizontalAlignment="Center"
                VerticalAlignment="Center"
                SnapsToDevicePixels="True"

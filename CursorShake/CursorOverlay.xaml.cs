@@ -9,8 +9,9 @@ namespace CursorShake
     public partial class CursorOverlay : Window
     {
         private readonly DispatcherTimer _followTimer;
-        private int _hotspotX;
-        private int _hotspotY;
+        private double _dipScale = 1.0;
+        private double _hotspotX;
+        private double _hotspotY;
         private double _imageLeft;
         private double _imageTop;
 
@@ -31,21 +32,26 @@ namespace CursorShake
             var s = Clamped(AnimationSettingsStore.Current);
             var (bmp, hotspotX, hotspotY, x, y) = CursorHelper.GetCursor();
 
+            // GetCursor returns device pixels; WPF sizes and positions are DIPs. Scale by the cursor's monitor.
+            _dipScale = CursorHelper.GetDipScale(x, y);
+            var widthDip = bmp.Width / _dipScale;
+            var heightDip = bmp.Height / _dipScale;
+
             CursorImage.Source = bmp;
-            CursorImage.Width = bmp.Width;
-            CursorImage.Height = bmp.Height;
+            CursorImage.Width = widthDip;
+            CursorImage.Height = heightDip;
 
-            _hotspotX = hotspotX;
-            _hotspotY = hotspotY;
+            _hotspotX = hotspotX / _dipScale;
+            _hotspotY = hotspotY / _dipScale;
 
-            Width = Math.Max(256, bmp.Width * s.PeakScale * 2);
-            Height = Math.Max(256, bmp.Height * s.PeakScale * 2);
+            Width = Math.Max(256, widthDip * s.PeakScale * 2);
+            Height = Math.Max(256, heightDip * s.PeakScale * 2);
 
-            _imageLeft = (Width - bmp.Width) / 2.0;
-            _imageTop = (Height - bmp.Height) / 2.0;
+            _imageLeft = (Width - widthDip) / 2.0;
+            _imageTop = (Height - heightDip) / 2.0;
 
-            Left = x - (_imageLeft + _hotspotX);
-            Top = y - (_imageTop + _hotspotY);
+            Left = x / _dipScale - (_imageLeft + _hotspotX);
+            Top = y / _dipScale - (_imageTop + _hotspotY);
 
             CursorHelper.HideSystemCursor();
 
@@ -68,8 +74,8 @@ namespace CursorShake
 
             var (x, y) = CursorHelper.GetCursorPosition();
 
-            Left = x - (_imageLeft + _hotspotX);
-            Top = y - (_imageTop + _hotspotY);
+            Left = x / _dipScale - (_imageLeft + _hotspotX);
+            Top = y / _dipScale - (_imageTop + _hotspotY);
         }
 
         private void Animate(AnimationSettings s)

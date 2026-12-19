@@ -152,7 +152,7 @@ public partial class AnnotationCanvasWindow : Window
     {
         void StyleTool(Button b, bool on)
         {
-            b.BorderBrush = new SolidColorBrush(on ? Color.FromRgb(0xE8, 0xE8, 0xE8) : Color.FromRgb(0x33, 0x33, 0x33));
+            b.BorderBrush = on ? Theme.Accent : Theme.AccentDim;
             b.BorderThickness = new Thickness(on ? 2 : 1);
         }
 
@@ -167,7 +167,7 @@ public partial class AnnotationCanvasWindow : Window
         foreach (var b in new[] { SwatchRed, SwatchWhite, SwatchGreen, SwatchAmber, SwatchBlue, SwatchInk })
         {
             var sel = ReferenceEquals(b, swatch);
-            b.BorderBrush = new SolidColorBrush(sel ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0x33, 0x33, 0x33));
+            b.BorderBrush = sel ? Theme.Accent : Theme.AccentDim;
             b.BorderThickness = new Thickness(sel ? 2 : 1);
         }
     }
@@ -492,8 +492,8 @@ public partial class AnnotationCanvasWindow : Window
             FontFamily = new System.Windows.Media.FontFamily("Space Grotesk, Segoe UI"),
             FontSize = 16,
             Foreground = fg,
-            Background = new SolidColorBrush(lightField ? Color.FromRgb(0xFF, 0xFF, 0xFF) : Color.FromRgb(0x11, 0x11, 0x11)),
-            BorderBrush = new SolidColorBrush(lightField ? Color.FromRgb(0xCC, 0xCC, 0xCC) : Color.FromRgb(0x33, 0x33, 0x33)),
+            Background = lightField ? System.Windows.Media.Brushes.White : Theme.Screen,
+            BorderBrush = lightField ? new SolidColorBrush(Color.FromRgb(0xCC, 0xCC, 0xCC)) : Theme.AccentDim,
             BorderThickness = new Thickness(1),
             Padding = new Thickness(8, 6, 8, 6),
             MinWidth = 120,

@@ -23,6 +23,7 @@ namespace CursorShake
             {
                 base.OnStartup(e);
                 AnimationSettingsStore.Load();
+                Theme.Apply(AnimationSettingsStore.Current.Accent);
 
                 // Must create after WPF application start (not in a field initializer).
                 _overlay = new CursorOverlay();

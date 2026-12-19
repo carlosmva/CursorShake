@@ -16,17 +16,17 @@
         PreviewKeyDown="Window_OnPreviewKeyDown"
         TextOptions.TextFormattingMode="Display">
   <Grid Background="#01000000">
-    <Rectangle Fill="#99000000"
+    <Rectangle Fill="{StaticResource ScreenGlassBrush}"
                IsHitTestVisible="True" />
     <Canvas x:Name="OverlayCanvas"
             Background="Transparent"
             ClipToBounds="True">
       <Rectangle x:Name="RubberBand"
                  Visibility="Collapsed"
-                 Stroke="#FFFFFF"
+                 Stroke="{StaticResource AccentBrush}"
                  StrokeThickness="1"
                  StrokeDashArray="4 3"
-                 Fill="#15000000"
+                 Fill="{StaticResource AccentFaintBrush}"
                  IsHitTestVisible="False" />
     </Canvas>
     <Border x:Name="MagnifierHost"
@@ -35,8 +35,8 @@
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
             Margin="0"
-            Background="#111111"
-            BorderBrush="#333333"
+            Background="{StaticResource ScreenBrush}"
+            BorderBrush="{StaticResource AccentDimBrush}"
             BorderThickness="1"
             IsHitTestVisible="False"
             Panel.ZIndex="100">
@@ -57,13 +57,13 @@
                 Y1="0"
                 X2="70"
                 Y2="140"
-                Stroke="#D71921"
+                Stroke="{StaticResource AlertBrush}"
                 StrokeThickness="1" />
           <Line X1="0"
                 Y1="70"
                 X2="140"
                 Y2="70"
-                Stroke="#D71921"
+                Stroke="{StaticResource AlertBrush}"
                 StrokeThickness="1" />
         </Canvas>
       </Grid>
