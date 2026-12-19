@@ -53,6 +53,19 @@ public partial class SettingsWindow
         StatusLine.Visibility = Visibility.Visible;
     }
 
+    private void Accent_OnChecked(object sender, RoutedEventArgs e)
+    {
+        // Live preview; Save persists it and closing reverts to the saved accent.
+        if (e.OriginalSource is RadioButton { Tag: string key })
+            Theme.Apply(key);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        Theme.Apply(AnimationSettingsStore.Current.Accent);
+        base.OnClosed(e);
+    }
+
     private string SelectedAccent() =>
         AccentPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string
         ?? Theme.DefaultAccent;

@@ -16,7 +16,8 @@
 
   <FontFamily x:Key="PhosphorFont">FiraCode Nerd Font Mono, FiraCode Nerd Font, Cascadia Mono, Consolas</FontFamily>
 
-  <Style TargetType="Window">
+  <!-- Keyed, not implicit: implicit styles do not apply to Window subclasses. Windows opt in with Style="{StaticResource PhosphorWindow}". -->
+  <Style x:Key="PhosphorWindow" TargetType="Window">
     <Setter Property="Background" Value="{StaticResource ScreenBrush}" />
     <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PhosphorFont}" />
