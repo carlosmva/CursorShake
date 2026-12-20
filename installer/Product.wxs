@@ -3,7 +3,7 @@
 <!-- File Source paths are anchored to this .wxs file (the installer/ folder), so
      `wix build installer\Product.wxs` works without -d. Edit paths here if your publish output moves. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="Cursor Shake"
+  <Package Name="CursorShake"
            Manufacturer="Northeastern Software Services LLC"
            Version="2.0.0.0"
            ProductCode="*"
@@ -12,14 +12,14 @@
            Scope="perUser"
            InstallerVersion="500"
            ShortNames="no">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Cursor Shake is already installed."
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CursorShake is already installed."
                   AllowDowngrades="no"
                   AllowSameVersionUpgrades="yes" />
     <MediaTemplate EmbedCab="true" />
     <Icon Id="AppIcon" SourceFile="$(sys.SOURCEFILEDIR)..\CursorShake\bin\Release\net10.0-windows\win-x64\publish\cursor.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon" />
 
-    <Feature Id="Main" Title="Cursor Shake" Description="Cursor shake visual feedback" Level="1" Display="expand">
+    <Feature Id="Main" Title="CursorShake" Description="Cursor shake visual feedback" Level="1" Display="expand">
       <ComponentGroupRef Id="AppComponents" />
       <ComponentGroupRef Id="UserProfileCleanup" />
       <ComponentGroupRef Id="ShortcutComponents" />
@@ -34,7 +34,7 @@
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="AppShortcutFolder" Name="Cursor Shake" />
+      <Directory Id="AppShortcutFolder" Name="CursorShake" />
     </StandardDirectory>
   </Fragment>
 
@@ -76,7 +76,7 @@
         <RegistryValue Id="regShortcut" Root="HKCU"
           Key="Software\Northeastern Software Services LLC\CursorShake\StartMenu"
           Type="string" Name="Created" Value="1" KeyPath="yes" />
-        <Shortcut Name="Cursor Shake"
+        <Shortcut Name="CursorShake"
           Target="[INSTALLFOLDER]CursorShake.App.exe"
           WorkingDirectory="INSTALLFOLDER"
           Icon="AppIcon" />
