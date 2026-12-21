@@ -1,21 +1,32 @@
 # Cursor Shake
 
+**[Get CursorShake from the Microsoft Store](https://apps.microsoft.com/store/detail/9N3PGVL59VQT?cid=DevShareMCLPCS)**
+
 Windows tray utility that detects a **vigorous horizontal mouse shake** and briefly shows an enlarged copy of the current cursor as visual feedback. It also includes an optional **annotation bar** (per monitor) with a fullscreen drawing overlay and **screenshot-to-clipboard** (PRT) with optional border and drop shadow.
 
-![Cursor Shake demo](images/cursor-shake-demo.gif)
+![Shake to find your cursor](marketing/store/01-shake-to-find.png)
 
-![Tuning — animation settings](images/cursor-shake-tuning.png)
+![Annotate from the top bar](marketing/store/02-annotation-bar.png)
 
-![Annotation dock](images/cursor-shake-dock.png)
+![Draw on the full screen](marketing/store/03-draw-on-screen.png)
 
-![Annotation overlay](images/cursor-shake-annotation.png)
+![Capture straight to clipboard](marketing/store/04-screenshot-clipboard.png)
+
+![Tune scale and timing](marketing/store/05-tuning.png)
 
 ## Requirements
 
-- **Windows** (low-level mouse hook, transparent WPF overlays)
-- [.NET 10](https://dotnet.microsoft.com/download) (SDK to build and run)
+- **Windows 10 version 2004 (build 19041)** or later (low-level mouse hook, transparent WPF overlays)
+- Microsoft Store version: nothing else to install
+- MSI and source builds: [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download) (SDK to build from source)
 
-## Install from Releases
+## Install
+
+### Microsoft Store (recommended)
+
+[Get CursorShake from the Microsoft Store](https://apps.microsoft.com/store/detail/9N3PGVL59VQT?cid=DevShareMCLPCS). Updates are delivered by the Store.
+
+### MSI from GitHub Releases
 
 The **MSI** in this repository’s **GitHub Releases** is a **simple Windows Installer** package. It installs the app **for the current user only** (per-user scope): no administrator elevation is required for a normal install, and files go under your user profile (for example `%LocalAppData%\Programs\CursorShake`). Uninstall it like any other app from **Settings → Apps** or **Apps & features**.
 
